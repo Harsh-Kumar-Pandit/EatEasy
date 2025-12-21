@@ -41,7 +41,10 @@ export default function Footer() {
 
           {/* Brand Info */}
           <div className="col-md-4 col-lg-4 col-xl-3 mb-4">
-            <h6 className="text-uppercase fw-bold">DevFood</h6>
+            <h6 className="text-uppercase fw-bold">
+              <Link to="/createuser" className="text-light me-4">
+            EatEasy
+          </Link></h6>
             <hr
               className="mb-3 mt-0 d-inline-block mx-auto"
               style={{

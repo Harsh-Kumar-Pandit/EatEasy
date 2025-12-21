@@ -9,7 +9,8 @@ import Login from './screens/Login';
 import Signup from './screens/Signup';
 import { useEffect, useState } from "react";
 import Navbar from './components/Navbar';
-import { CartProvider } from './components/ContextReducer';
+import { CartProvider } from './ContextReducer';
+import Cart from './screens/Cart';
 function App() {
       const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(true);
@@ -45,6 +46,7 @@ function App() {
         <Route exact path="/" element={<Home/>}/> 
         <Route exact path="/login" element={<Login setIsLoggedIn={setIsLoggedIn} />}/>
         <Route exact path="/createuser" element={<Signup/>}/>
+        <Route exact path="/cart" element={<Cart/>}/>
       </Routes>
     </div>
     </Router>

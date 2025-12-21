@@ -45,7 +45,7 @@ export default function Signup() {
 
   return (
     <div
-      className="d-flex justify-content-center align-items-center"
+      className="d-flex justify-content-center align-items-center pt-4"
       style={{
         height: "100vh", // navbar height
         overflowY: "hidden",

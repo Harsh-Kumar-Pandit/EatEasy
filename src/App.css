@@ -335,3 +335,12 @@
   height: 100%;
   object-fit: cover;
 }
+
+.category-slider-wrapper {
+  overflow-x: auto;
+}
+
+.category-scroll {
+  min-width: max-content;
+  margin: 0 auto;
+}

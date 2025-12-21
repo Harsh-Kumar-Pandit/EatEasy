@@ -1,7 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useCart } from "../ContextReducer";
 
 export default function Navbar({ isLoggedIn }) {
+  const cart = useCart();
   return (
     <div className="navbar-outer">
       <nav className="navbar navbar-expand-lg fixed-top shadow-sm navbar-fade">
@@ -71,9 +73,11 @@ export default function Navbar({ isLoggedIn }) {
                       to="/cart"
                     >
                       🛒 My Cart{" "}
-                      <span className="badge bg-danger rounded-pill">
-                       2
+                      {cart.length > 0 && (
+      <span className="badge bg-danger rounded-pill">
+        {cart.reduce((sum, item) => sum + item.qty, 0)} 
                       </span>
+                      )}
                     </Link>
                   </li>
                 </>

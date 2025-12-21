@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useCart, useDispatchCart } from "./ContextReducer";
+import { useCart, useDispatchCart } from "../ContextReducer";
 
 export default function Card(props) {
 
@@ -11,20 +11,20 @@ export default function Card(props) {
   // let foodItem = props.item;
   const [qty, setQty] = useState(1);
   const [size, setSize] = useState("")
+  let finalPrice = qty * parseInt(options[size]);
   const handleAddToCart = async () => {
     await dispatch({type: "ADD", id:props.foodItem._id, name: props.foodItem.name, price: finalPrice, qty: qty, size: size})
     console.log(data);
   }
-  let finalPrice = qty * parseInt(options[size]);
+  
   useEffect(() => {
     setSize(priceRef.current.value)
   }, [])
   return (
-    <div className="col-12 col-sm-6 col-md-4 col-lg-3">
-    <div
-        className="card mt-4 shadow-sm border-0 rounded-4"
-        style={{ width: "18rem", maxHeight: "370px" }}
-      >
+  <div className="card mt-4 shadow-sm border-0 rounded-4 h-100 w-100">
+   
+  <div className="card shadow-sm border-0 rounded-4 w-100">
+
 
         {/* Image */}
         <div
@@ -56,7 +56,7 @@ export default function Card(props) {
           {/* Controls */}
           <div className="mt-auto d-flex align-items-center gap-2">
 
-            <select className="form-select form-select-sm bg-warning-subtle fw-semibold" onChange={(e) => setQty(e.target.value)}>
+            <select className="form-select form-select-sm bg-warning-subtle fw-semibold" onChange={(e) => setQty(parseInt(e.target.value))}>
               {Array.from(Array(6), (_, i) => (
                 <option key={i + 1} value={i + 1}>
                   {i + 1}
@@ -66,7 +66,7 @@ export default function Card(props) {
 
             <select className="form-select form-select-sm bg-warning-subtle fw-semibold" ref={priceRef} onChange={(e) => setSize(e.target.value)}>
               {priceOptions.map((price, index) => (
-                <option key={index} value={price.toLowerCase()}>
+                <option key={index} value={price}>
                   {price}
                 </option>
               ))}
