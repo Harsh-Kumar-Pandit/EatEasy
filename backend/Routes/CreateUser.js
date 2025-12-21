@@ -83,6 +83,7 @@ route.post("/loginuser", async (req, res) => {
 
   if(!user) {
     return res.status(400).json({
+        success: false,
       message : "User not found"
     })
   }
@@ -91,6 +92,7 @@ route.post("/loginuser", async (req, res) => {
 
   if(!passwordmatched) {
     return res.status(403).json({
+      success: false,
       message: "Incorrect password"
     })
   }
@@ -125,6 +127,31 @@ route.post("/loginuser", async (req, res) => {
   }
 
 })
+
+
+route.get("/me", (req, res) => {
+  const token = req.cookies.token;
+
+  if (!token) {
+    return res.json({ loggedIn: false });
+  }
+
+  try {
+    const decoded = jwt.verify(token, process.env.USER_JWT_SECRETE);
+    return res.json({
+      loggedIn: true,
+      userId: decoded.id
+    });
+  } catch (err) {
+    return res.json({ loggedIn: false });
+  }
+});
+
+route.post("/logout", (req, res) => {
+  res.clearCookie("token");
+  return res.json({ success: true });
+});
+
 
 module.exports = {
   route,

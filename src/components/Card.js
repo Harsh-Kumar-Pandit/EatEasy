@@ -1,10 +1,24 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { useCart, useDispatchCart } from "./ContextReducer";
 
 export default function Card(props) {
 
+  let dispatch = useDispatchCart();
+  let data = useCart();
+  let priceRef = useRef();
   let options = props.options;
   let priceOptions = Object.keys(options);
-
+  // let foodItem = props.item;
+  const [qty, setQty] = useState(1);
+  const [size, setSize] = useState("")
+  const handleAddToCart = async () => {
+    await dispatch({type: "ADD", id:props.foodItem._id, name: props.foodItem.name, price: finalPrice, qty: qty, size: size})
+    console.log(data);
+  }
+  let finalPrice = qty * parseInt(options[size]);
+  useEffect(() => {
+    setSize(priceRef.current.value)
+  }, [])
   return (
     <div className="col-12 col-sm-6 col-md-4 col-lg-3">
     <div
@@ -18,7 +32,7 @@ export default function Card(props) {
           style={{ height: "200px" }}
         >
           <img
-            src={props.imgSrc}
+            src={props.foodItem.img}
             alt="food"
             className="w-100 h-100"
             style={{ objectFit: "cover" }}
@@ -29,7 +43,7 @@ export default function Card(props) {
         <div className="card-body d-flex flex-column">
 
           <h5 className="card-title fw-bold mb-1">
-            {props.foodName}
+            {props.foodItem.name}
           </h5>
 
           <p
@@ -42,7 +56,7 @@ export default function Card(props) {
           {/* Controls */}
           <div className="mt-auto d-flex align-items-center gap-2">
 
-            <select className="form-select form-select-sm bg-warning-subtle fw-semibold">
+            <select className="form-select form-select-sm bg-warning-subtle fw-semibold" onChange={(e) => setQty(e.target.value)}>
               {Array.from(Array(6), (_, i) => (
                 <option key={i + 1} value={i + 1}>
                   {i + 1}
@@ -50,7 +64,7 @@ export default function Card(props) {
               ))}
             </select>
 
-            <select className="form-select form-select-sm bg-warning-subtle fw-semibold">
+            <select className="form-select form-select-sm bg-warning-subtle fw-semibold" ref={priceRef} onChange={(e) => setSize(e.target.value)}>
               {priceOptions.map((price, index) => (
                 <option key={index} value={price.toLowerCase()}>
                   {price}
@@ -59,10 +73,12 @@ export default function Card(props) {
             </select>
 
             <span className="fw-semibold text-warning-emphasis text-nowrap">
-              Total Price
+              ₹{finalPrice}/-
             </span>
 
           </div>
+          <hr />
+          <button className="btn btn-success justify-center ms-2" onClick={handleAddToCart}>Add to cart</button>
         </div>
       </div>
     </div>

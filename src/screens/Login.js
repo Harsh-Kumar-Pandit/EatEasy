@@ -16,36 +16,41 @@ export default function Login({ setIsLoggedIn }) {
     }));
   };
 
-  const handelSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      const response = await fetch("http://localhost:5000/api/loginuser", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify(credentials),
-      });
+ const handelSubmit = async (e) => {
+  e.preventDefault();
 
-      const json = await response.json();
+  try {
+    const response = await fetch("http://localhost:5000/api/loginuser", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify(credentials),
+    });
 
-      if (!response.ok || !json.success) {
-        alert(`⚠ Login Failed: ${json.message || "Invalid login details"}`);
-        return;
-      }
+    const json = await response.json();
 
-      setIsLoggedIn(true);
-      alert("✔ Logged in successfully!");
-      navigate("/");
-    } catch (err) {
-      alert("⚠ Server unreachable. Try again later.");
+    if (!response.ok || !json.success) {
+      alert(`⚠ ${json.message || "Login failed"}`);
+      return;
     }
-  };
+
+    // ✅ SUCCESS
+    setIsLoggedIn(true);
+    navigate("/");
+
+  } catch (err) {
+  console.error("Login error:", err);
+  alert("⚠ Network error. Backend not responding.");
+}
+
+};
+
 
   return (
     <div
   className="d-flex justify-content-center align-items-center"
   style={{
-    height: "calc(100vh - 70px)", // navbar height
+    height: "100vh", // navbar height
     overflowY: "hidden",
     background: "linear-gradient(135deg, #fff3e0, #ffffff)",
   }}

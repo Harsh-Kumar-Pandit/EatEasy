@@ -20,7 +20,7 @@ export default function Signup() {
 
     const response = await fetch("http://localhost:5000/api/createuser", {
       method: "POST",
-      credentials: "include", 
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },
@@ -44,14 +44,23 @@ export default function Signup() {
   };
 
   return (
-    <div className="container d-flex justify-content-center align-items-center min-vh-100">
+    <div
+      className="d-flex justify-content-center align-items-center"
+      style={{
+        height: "100vh", // navbar height
+        overflowY: "hidden",
+        background: "linear-gradient(135deg, #fff3e0, #ffffff)",
+      }}
+    >
       <div
-        className="card shadow-lg p-4"
+        className="card border-0 shadow-lg rounded-4 p-4"
         style={{ maxWidth: "450px", width: "100%" }}
       >
         {/* Header */}
         <div className="text-center mb-4">
-          <h2 className="fw-bold text-success">🍕 EatEasy</h2>
+          <h2 className="fw-bold" style={{ color: "#ff5722" }}>
+            🍕 EatEasy
+          </h2>
           <p className="text-muted">
             Create your account & start ordering delicious food
           </p>
@@ -63,7 +72,7 @@ export default function Signup() {
             <label className="fw-semibold">Full Name</label>
             <input
               type="text"
-              className="form-control"
+              className="form-control rounded-3"
               placeholder="Enter your name"
               name="name"
               value={credentials.name}
@@ -76,7 +85,7 @@ export default function Signup() {
             <label className="fw-semibold">Email Address</label>
             <input
               type="email"
-              className="form-control"
+              className="form-control rounded-3"
               placeholder="Enter your email"
               name="email"
               value={credentials.email}
@@ -92,7 +101,7 @@ export default function Signup() {
             <label className="fw-semibold">Password</label>
             <input
               type="password"
-              className="form-control"
+              className="form-control rounded-3"
               placeholder="Create a password"
               name="password"
               value={credentials.password}
@@ -105,7 +114,7 @@ export default function Signup() {
             <label className="fw-semibold">Delivery Address</label>
             <input
               type="text"
-              className="form-control"
+              className="form-control rounded-3"
               placeholder="Enter delivery address"
               name="geolocation"
               value={credentials.geolocation}
@@ -114,8 +123,14 @@ export default function Signup() {
             />
           </div>
 
-          {/* Buttons */}
-          <button type="submit" className="btn btn-success w-100 mt-2">
+          {/* Button */}
+          <button
+            type="submit"
+            className="btn w-100 mt-2 text-white fw-semibold rounded-3"
+            style={{
+              background: "linear-gradient(90deg, #ff5722, #ff8f00)",
+            }}
+          >
             Create Account
           </button>
 
@@ -123,7 +138,8 @@ export default function Signup() {
             <span className="text-muted">Already have an account?</span>
             <Link
               to="/login"
-              className="btn btn-link text-danger fw-semibold"
+              className="ms-1 fw-semibold text-decoration-none"
+              style={{ color: "#ff5722" }}
             >
               Login
             </Link>

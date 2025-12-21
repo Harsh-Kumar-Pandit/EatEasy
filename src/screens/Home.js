@@ -9,6 +9,8 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [foodCat, setFoodCat] = useState([]);
   const [foodItems, setFoodItems] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState("");
+
 
   const loadData = async () => {
     let response = await fetch("http://localhost:5000/api/foodData", {
@@ -30,18 +32,17 @@ export default function Home() {
 
   return (
     <div>
-      <Navbar />
 
       <Carousal search={search} setSearch={setSearch} />
 
 <div className="container mt-3">
-  <CategorySlider categories={foodCat}  imgSrc={item.img} />
+  <CategorySlider categories={foodCat}  foodItems={foodItems} setSelectedCategory={setSelectedCategory}  />
   {foodCat.length > 0
     ? foodCat
         .filter(cat =>
-          cat.CategoryName
-            .toLowerCase()
-            .includes(search.toLowerCase())
+           cat?.CategoryName &&
+    (!selectedCategory || cat.CategoryName === selectedCategory) &&
+    cat.CategoryName.toLowerCase().includes(search.toLowerCase())
         )
         .map((data) => (
           <div key={data._id} className="mb-5">
@@ -63,11 +64,9 @@ export default function Home() {
                     key={item._id}
                     className="col-12 col-sm-6 col-md-4 col-lg-3"
                   >
-                    <Card
-                      foodName={item.name}
+                    <Card foodItem = {item}
                       options={item.options[0]}
-                      imgSrc={item.img}
-                      description={item.description}
+                 
                     />
                   </div>
                 ))}
