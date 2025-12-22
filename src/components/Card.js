@@ -2,84 +2,91 @@ import React, { useEffect, useRef, useState } from "react";
 import { useCart, useDispatchCart } from "../ContextReducer";
 
 export default function Card(props) {
-
   let dispatch = useDispatchCart();
   let data = useCart();
   let priceRef = useRef();
+
   let options = props.options;
   let priceOptions = Object.keys(options);
-  // let foodItem = props.item;
+
   const [qty, setQty] = useState(1);
-  const [size, setSize] = useState("")
+  const [size, setSize] = useState("");
+
   let finalPrice = qty * parseInt(options[size]);
+
   const handleAddToCart = async () => {
-    await dispatch({type: "ADD", id:props.foodItem._id, name: props.foodItem.name, price: finalPrice, qty: qty, size: size})
+    await dispatch({
+      type: "ADD",
+      id: props.foodItem._id,
+      name: props.foodItem.name,
+      price: finalPrice,
+      qty: qty,
+      size: size,
+    });
     console.log(data);
-  }
-  
+  };
+
   useEffect(() => {
-    setSize(priceRef.current.value)
-  }, [])
+    setSize(priceRef.current.value);
+  }, []);
+
   return (
-  <div className="card mt-4 shadow-sm border-0 rounded-4 h-100 w-100">
-   
-  <div className="card shadow-sm border-0 rounded-4 w-100">
+    <div className="food-card h-100">
 
+      {/* Image */}
+      <div className="food-img-wrapper">
+        <img
+          src={props.foodItem.img}
+          alt={props.foodItem.name}
+          className="food-img"
+        />
+      </div>
 
-        {/* Image */}
-        <div
-          className="overflow-hidden rounded-top"
-          style={{ height: "200px" }}
-        >
-          <img
-            src={props.foodItem.img}
-            alt="food"
-            className="w-100 h-100"
-            style={{ objectFit: "cover" }}
-          />
-        </div>
+      {/* Body */}
+      <div className="food-body d-flex flex-column">
 
-        {/* Card Body */}
-        <div className="card-body d-flex flex-column">
+        <h5 className="fw-bold mb-1">{props.foodItem.name}</h5>
 
-          <h5 className="card-title fw-bold mb-1">
-            {props.foodItem.name}
-          </h5>
+        <p className="text-muted small mb-2 food-desc">
+          {props.description}
+        </p>
 
-          <p
-            className="card-text lh-sm mb-2 border-bottom small"
-            style={{ minHeight: "3em", maxHeight: "3em", overflowY: "auto" }}
+        {/* Controls */}
+        <div className="mt-auto d-flex align-items-center gap-2 flex-wrap">
+
+          <select
+            className="form-select form-select-sm food-select"
+            onChange={(e) => setQty(parseInt(e.target.value))}
           >
-            {props.description}
-          </p>
+            {Array.from(Array(6), (_, i) => (
+              <option key={i + 1} value={i + 1}>
+                {i + 1}
+              </option>
+            ))}
+          </select>
 
-          {/* Controls */}
-          <div className="mt-auto d-flex align-items-center gap-2">
+          <select
+            className="form-select form-select-sm food-select"
+            ref={priceRef}
+            onChange={(e) => setSize(e.target.value)}
+          >
+            {priceOptions.map((price, index) => (
+              <option key={index} value={price}>
+                {price}
+              </option>
+            ))}
+          </select>
 
-            <select className="form-select form-select-sm bg-warning-subtle fw-semibold" onChange={(e) => setQty(parseInt(e.target.value))}>
-              {Array.from(Array(6), (_, i) => (
-                <option key={i + 1} value={i + 1}>
-                  {i + 1}
-                </option>
-              ))}
-            </select>
+         <span className="fw-bold food-price">₹{finalPrice}</span>
 
-            <select className="form-select form-select-sm bg-warning-subtle fw-semibold" ref={priceRef} onChange={(e) => setSize(e.target.value)}>
-              {priceOptions.map((price, index) => (
-                <option key={index} value={price}>
-                  {price}
-                </option>
-              ))}
-            </select>
-
-            <span className="fw-semibold text-warning-emphasis text-nowrap">
-              ₹{finalPrice}/-
-            </span>
-
-          </div>
-          <hr />
-          <button className="btn btn-success justify-center ms-2" onClick={handleAddToCart}>Add to cart</button>
         </div>
+
+        <button
+          className="btn btn-success w-100 mt-3 fw-semibold food-btn"
+          onClick={handleAddToCart}
+        >
+          Add to Cart
+        </button>
       </div>
     </div>
   );
